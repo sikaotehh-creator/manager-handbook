@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>亚马逊主管管理手册</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            /* 背景：深沉的商务蓝，体现专业感 */
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+            overflow: hidden; /* 防止滑动时出现滚动条 */
+        }
+        .container {
+            width: 100%;
+            max-width: 700px;
+            padding: 20px;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            min-height: 400px; /* 保证卡片高度一致，视觉更稳 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        /* 顶部标签：章节 */
+        .badge {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+            align-self: center;
+        }
+        
+        /* 标题 */
+        h2 {
+            margin: 0 0 20px 0;
+            color: #2c3e50;
+            font-size: 1.8em;
+        }
+        
+        /* 正文内容 */
+        .content {
+            font-size: 1.15em;
+            line-height: 1.8;
+            color: #546e7a;
+            text-align: left; /* 左对齐更易阅读长文 */
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #1565c0; /* 左侧蓝条装饰 */
+        }
+
+        /* 重点强调文字 */
+        strong {
+            color: #d84315; /* 重点用深橙色 */
+        }
+
+        /* 底部进度条 */
+        .progress {
+            margin-top: 20px;
+            color: #bdc3c7;
+            font-size: 0.9em;
+        }
+
+        /* 按钮区域 */
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        button {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid white;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.2s;
+        }
+        button:hover {
+            background: white;
+            color: #1e3c72;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* 手机适配 */
+        @media (max-width: 600px) {
+            .card { padding: 20px; min-height: 450px; }
+            h2 { font-size: 1.4em; }
+            .content { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card" id="card-area">
+        </div>
+
+    <div class="btn-group">
+        <button onclick="prevCard()">← 上一张</button>
+        <button onclick="nextCard()">下一张 →</button>
+    </div>
+    
+    <div class="progress" id="progress-text">1 / 10</div>
+</div>
+
+<script>
+    // --- 你的管理原则数据库 ---
+    const slides = [
+        {
+            tag: "封面",
+            title: "亚马逊运营主管·管理转型手册",
+            html: `
+                <p><strong>核心目标：</strong>从“保姆式主管”转型为“资源型领导”。</p>
+                <p>👉 停止“喂饭”，开始“点菜”。</p>
+                <p>👉 从管销量，到管生意（利润）。</p>
+                <p>👉 既然来了，点击“下一张”开始复习原则。</p>
+            `
+        },
+        {
+            tag: "第一章 · 决策机制",
+            title: "1-3-1 汇报法则",
+            html: `
+                <p>严禁下属直接问“怎么办”。所有决策必须按此格式提交：</p>
+                <ul>
+                    <li><strong>1个核心问题：</strong>用数据描述现状（例：转化率跌至6%）。</li>
+                    <li><strong>3个解决方案：</strong>给出保守、激进、创新三个维度的选项，并评估风险。</li>
+                    <li><strong>1个建议：</strong>“我建议选B，因为...”</li>
+                </ul>
+            `
+        },
+        {
+            tag: "第一章 · 会议转型",
+            title: "路演(Presentation) vs 听写",
+            html: `
+                <p>旧模式：你分配任务，她们记笔记。<br>
+                <strong>新模式：她们做路演，你做评审。</strong></p>
+                <p>你的灵魂三问：</p>
+                <ol>
+                    <li>你做这个决定的数据支撑是什么？</li>
+                    <li>如果失败了，Plan B 是什么？</li>
+                    <li>这笔预算预计能带回多少利润？</li>
+                </ol>
+            `
+        },
+        {
+            tag: "第二章 · 质检机制",
+            title: "Peer Review (互检机制)",
+            html: `
+                <p><strong>原则：你不再是“第一道防线”。</strong></p>
+                <p>所有交付物（文案、A+、申诉信），严禁直接发给主管。</p>
+                <p>必须由另一位同事检查，并标注“运营B已复核”。</p>
+                <p>⚠️ <strong>连坐制度：</strong>发现低级错误，制作者和复核者同责。</p>
+            `
+        },
+        {
+            tag: "第二章 · 责任制",
+            title: "项目经理轮值 (Project Owner)",
+            html: `
+                <p>针对 Prime Day、黑五或新品首发：</p>
+                <p>每次指定一位运营全权负责 PM 角色（甘特图、追进度）。</p>
+                <p><strong>你的角色退后一步：</strong>充当“顾问”和“资源审批者”，而不是现场的总指挥。</p>
+            `
+        },
+        {
+            tag: "第三章 · 财务思维",
+            title: "下放“算账权”",
+            html: `
+                <p>考核变更：停止单纯考核 Gross Sales。</p>
+                <p><strong>新指标：考核净利润 (Net Profit)。</strong></p>
+                <p>要求：运营在申请广告预算或做站外放量时，必须自己算清楚 ROI 和回本周期。没算账，不批钱。</p>
+            `
+        },
+        {
+            tag: "第三章 · 授权红线",
+            title: "红区与绿区",
+            html: `
+                <p><strong>🟢 绿区（自行决策）：</strong><br>
+                预算微调、常规折扣(<15%)、系统推荐内的补货。</p>
+                <p><strong>🔴 红区（必须审批）：</strong><br>
+                预算超标、Listing重大改版（动权重）、亏本清仓。</p>
+            `
+        },
+        {
+            tag: "第四章 · 知识沉淀",
+            title: "SOP 众筹认领制",
+            html: `
+                <p>不要自己写所有 SOP！</p>
+                <p><strong>专家认领：</strong>将广告、申诉、库容拆解，每人认领 1-2 个模块成为专家。</p>
+                <p><strong>责任：</strong>专家每季度更新一次 SOP，并给其他人做内训。</p>
+            `
+        },
+        {
+            tag: "第四章 · 复盘文化",
+            title: "非追责式复盘 (Post-Mortem)",
+            html: `
+                <p>每月一次，每人分享一个<strong>“踩坑/做错”</strong>的案例。</p>
+                <p>🚫 不讨论“谁的错”。</p>
+                <p>✅ 只讨论“流程哪里有漏洞？如何修改 SOP 保证下一次不犯？”</p>
+            `
+        },
+        {
+            tag: "附录 · 主管话术",
+            title: "当她们把责任推回来时...",
+            html: `
+                <p>🗣️ <strong>问怎么办时：</strong>“按1-3-1，先把你的三个方案发给我，我再批。”</p>
+                <p>🗣️ <strong>交烂活时：</strong>“给同事做互检了吗？请她签字后再发给我。”</p>
+                <p>🗣️ <strong>要钱时：</strong>“这笔钱花出去，你要卖多少个才能把利润赚回来？”</p>
+            `
+        }
+    ];
+
+    // --- 逻辑控制 ---
+    let currentIndex = 0;
+    const cardArea = document.getElementById('card-area');
+    const progressText = document.getElementById('progress-text');
+
+    function renderCard() {
+        const item = slides[currentIndex];
+        // 简单的淡入动画效果
+        cardArea.style.opacity = 0;
+        
+        setTimeout(() => {
+            cardArea.innerHTML = `
+                <div class="badge">${item.tag}</div>
+                <h2>${item.title}</h2>
+                <div class="content">${item.html}</div>
+            `;
+            cardArea.style.opacity = 1;
+            progressText.innerText = `${currentIndex + 1} / ${slides.length}`;
+        }, 200);
+    }
+
+    function nextCard() {
+        if (currentIndex < slides.length - 1) {
+            currentIndex++;
+            renderCard();
+        } else {
+            // 如果到了最后一张，是否循环？这里设定为循环回到第一张
+            currentIndex = 0; 
+            renderCard();
+        }
+    }
+
+    function prevCard() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCard();
+        }
+    }
+
+    // 支持键盘左右键切换
+    document.addEventListener('keydown', function(event) {
+        if (event.key === "ArrowRight") {
+            nextCard();
+        } else if (event.key === "ArrowLeft") {
+            prevCard();
+        }
+    });
+
+    // 初始化显示第一张
+    renderCard();
+
+</script>
+
+</body>
+</html>
